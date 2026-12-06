@@ -197,7 +197,7 @@ section{padding-block:48px}.village-grid{grid-template-columns:1fr;gap:28px}
 <div>
 <p class="kicker">Contact</p>
 <h2>Un souci avec votre ordinateur ? Écrivez à Quentin.</h2>
-<p class="sub">Décrivez le problème en quelques lignes. Je vous réponds par e-mail pour vous dire comment on s'y prend et quand je peux passer.</p>
+<p class="sub">Décrivez le problème en quelques lignes. Je vous réponds par e-mail, ou par téléphone si vous me laissez votre numéro, pour vous dire comment on s'y prend et quand je peux passer.</p>
 <p class="sub">English welcome: feel free to write in English.</p>
 </div>
 <form class="form-card" id="contact-form" method="post" action="https://formspree.io/f/xdezoono">
@@ -205,7 +205,10 @@ section{padding-block:48px}.village-grid{grid-template-columns:1fr;gap:28px}
 <div class="field"><label for="f-nom">Votre nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-email">Votre adresse e-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 </div>
+<div class="field-row">
 <div class="field"><label for="f-commune">Où habitez-vous ?</label><select id="f-commune" name="commune" required><option value="" selected disabled>Choisir une commune</option><option>Agay</option><option>Le Dramont</option><option>Boulouris</option><option>Le Trayas</option><option>Théoule-sur-Mer</option><option>Saint-Raphaël</option><option>Fréjus</option><option>Autre commune</option></select></div>
+<div class="field"><label for="f-tel">Votre téléphone (facultatif)</label><input id="f-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+</div>
 <div class="field"><label for="f-message">Votre message</label><textarea id="f-message" name="message" required placeholder="Par exemple : mon ordinateur portable est très lent depuis quelques semaines…"></textarea></div>
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_subject" value="Nouveau message depuis le site Agay Informatique">
@@ -238,7 +241,7 @@ e.preventDefault();
 btn.disabled=true;
 status.textContent='Envoi en cours…';
 fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
-.then(function(r){if(!r.ok){throw new Error('envoi');}form.reset();status.textContent='Merci, votre message est bien parti. Je vous réponds par e-mail.';})
+.then(function(r){if(!r.ok){throw new Error('envoi');}form.reset();status.textContent='Merci, votre message est bien parti. Je vous réponds très vite.';})
 .catch(function(){status.textContent="Le message n'a pas pu partir. Réessayez dans un instant.";})
 .then(function(){btn.disabled=false;});
 });
