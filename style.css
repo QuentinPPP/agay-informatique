@@ -234,3 +234,47 @@ section{padding-block:56px}.village-grid{grid-template-columns:1fr;gap:36px}
 .credit-badge .traceur img{width:120px}
 .footer-sap{flex-wrap:wrap!important}
 }
+
+/* Carnet d'avis à carreaux : deux avis manuscrits par page, à feuilleter */
+.carnet{position:relative;max-width:760px;margin:44px auto 0;padding-top:22px}
+.carnet-spiral{position:absolute;top:0;left:28px;right:28px;height:44px;z-index:2;background:radial-gradient(circle at 50% 70%,var(--paper) 0 5px,transparent 5.5px) 0 0/34px 44px repeat-x;pointer-events:none}
+.carnet-spiral::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12px,#7C8790 12px 14px,#C4CCD2 14px 18px,#7C8790 18px 20px,transparent 20px 34px);-webkit-mask:linear-gradient(#000 0 0) 0 4px/100% 28px no-repeat;mask:linear-gradient(#000 0 0) 0 4px/100% 28px no-repeat;border-radius:8px}
+.carnet-pages{position:relative;display:grid;background:#FFFEFA;border:1.5px solid var(--ink);border-radius:4px 4px 10px 6px;box-shadow:5px 7px 0 rgba(16,41,58,.13),10px 12px 0 -3px #FFFEFA,10px 12px 0 -1.5px rgba(16,41,58,.35);background-image:linear-gradient(rgba(11,107,140,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(11,107,140,.16) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px;overflow:hidden;rotate:-.6deg}
+.carnet-pages::before{content:"";position:absolute;top:0;bottom:0;left:52px;width:2px;background:var(--marge);opacity:.8}
+.carnet-page{grid-area:1/1;display:grid;align-content:start;gap:26px;padding:48px 34px 46px 76px;min-width:0}
+.carnet.js .carnet-page{visibility:hidden}
+.carnet.js .carnet-page.is-on{visibility:visible}
+.carnet:not(.js) .carnet-pages{max-height:640px;overflow-y:auto}
+.carnet:not(.js) .carnet-page{grid-area:auto}
+.carnet:not(.js) .carnet-nav{display:none}
+.carnet-page.from-right{animation:carnet-in-r .45s ease-out}
+.carnet-page.from-left{animation:carnet-in-l .45s ease-out}
+@keyframes carnet-in-r{from{opacity:0;transform:translateX(26px) rotate(1.2deg)}to{opacity:1;transform:none}}
+@keyframes carnet-in-l{from{opacity:0;transform:translateX(-26px) rotate(-1.2deg)}to{opacity:1;transform:none}}
+.note{margin:0;font-family:var(--font-hand);color:#1F3F8A}
+.note+.note{padding-top:22px;border-top:2px dashed rgba(16,41,58,.18)}
+.note-stars{color:var(--rouge);font-family:var(--font-body);font-size:1.05rem;letter-spacing:3px}
+.note-stars .off{color:#C9C1B0}
+.note blockquote{margin:6px 0 0;font:500 1.85rem/1.25 var(--font-hand)}
+.note:nth-child(2) blockquote{color:#18355F;rotate:-.4deg}
+.note figcaption{margin-top:8px;font:700 1.5rem/1.1 var(--font-hand);color:var(--ink);text-align:right}
+.note figcaption::before{content:"— "}
+.note figcaption small{display:block;font:500 1.15rem var(--font-hand);color:var(--muted)}
+.folio{position:absolute;right:22px;bottom:12px;font:700 1.2rem var(--font-hand);color:var(--muted)}
+.carnet-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+.carnet-btn{font:700 1.3rem var(--font-hand);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:var(--wobble);padding:6px 16px;cursor:pointer;box-shadow:2px 3px 0 rgba(16,41,58,.85);transition:transform .12s}
+.carnet-btn:hover:not(:disabled){transform:translate(-1px,-1px) rotate(-1deg);background:var(--mimosa-pale)}
+.carnet-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.carnet-count{font:500 1.35rem var(--font-hand);color:var(--muted);white-space:nowrap}
+@media (max-width:820px){
+.carnet{margin-top:34px}
+.carnet-spiral{left:14px;right:14px}
+.carnet-pages{rotate:0deg}
+.carnet-pages::before{left:30px}
+.carnet-page{padding:44px 18px 44px 44px;gap:20px}
+.note blockquote{font-size:1.45rem}
+.carnet-btn{font-size:1.4rem;padding:4px 18px}
+.carnet-btn .lbl{display:none}
+.carnet-count{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){.carnet-page.from-right,.carnet-page.from-left{animation:none}}
